@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F7F2E7;
+  --color-paper-alt: #EFE8D8;
+  --color-paper-card: #FCF9F2;
+  --color-ink: #172154;
+  --color-riso-pink: #E8337A;
+  --color-riso-pink-ink: #B81D5B;
+  --color-riso-cobalt: #1B43B8;
+  --color-riso-yellow: #F6B91E;
+
+  --font-display: "Barlow Condensed", "Anton", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --paper: #F7F2E7;
+  --paper-alt: #EFE8D8;
+  --paper-card: #FCF9F2;
+  --ink: #172154;
+  --riso-pink: #E8337A;
+  --riso-pink-ink: #B81D5B;
+  --riso-cobalt: #1B43B8;
+  --riso-yellow: #F6B91E;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  color: var(--ink);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle SVG risograph paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Crisp Inkwell Press card and border utilities */
+.ink-card {
+  background-color: var(--paper-card);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.ink-card-cobalt {
+  background-color: var(--paper-card);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--riso-cobalt);
+}
+
+.ink-rule {
+  border-color: var(--ink);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Multiply overprint accents for risograph plate layering */
+.riso-overprint {
+  mix-blend-mode: multiply;
+}
+
+.riso-halftone {
+  background-image: radial-gradient(var(--ink) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Accessible focus-visible ring */
+:focus-visible {
+  outline: 3px solid var(--riso-pink);
+  outline-offset: 2px;
+}
+
+/* Tactile risograph button mechanics (Emil Kowalski rules) */
+.riso-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 140ms var(--ease-out),
+    box-shadow 140ms var(--ease-out),
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.riso-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.riso-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Interactive list/nav row transition (explicit properties only, no transition: all) */
+.riso-row {
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+/* Gate hover effects behind fine pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .riso-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .riso-btn:active:not(:disabled) {
+    transform: scale(0.97);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .riso-row:hover {
+    transform: translateX(2px);
+  }
+}
+
+/* Gentle subtle entrance (starts at scale(0.97), never scale(0)) */
+.riso-enter {
+  animation: risoFadeSlide 220ms var(--ease-out) both;
+}
+
+@keyframes risoFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reduced motion: preserve gentle opacity/color cues, remove movement */
+@media (prefers-reduced-motion: reduce) {
+  .riso-btn,
+  .riso-row {
+    transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+  }
+
+  .riso-btn:active:not(:disabled),
+  .riso-btn:hover:not(:disabled),
+  .riso-row:hover {
+    transform: none;
+  }
+
+  .riso-enter {
+    animation: risoFadeOnly 180ms ease both;
+  }
+
+  .riso-spin {
+    animation: none;
+  }
+}
+
+@keyframes risoFadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "brainblitz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BrainBlitz - MERN trivia app with Bot Battles & Mistake Vault",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run server\" \"npm run client\"",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
